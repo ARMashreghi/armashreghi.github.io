@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects, Alireza Mashreghi</title>
+<meta name="description" content="Dam and levee breach modeling, annular flume experiments, satellite flood mapping and hydraulic design by Alireza Mashreghi.">
+<meta property="og:title" content="Projects, Alireza Mashreghi">
+<meta property="og:description" content="Dam and levee breach modeling, annular flume experiments, satellite flood mapping and hydraulic design by Alireza Mashreghi.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#10284a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310284a'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='6' fill='none' stroke='%238fd0ff' stroke-width='4'/%3E%3Ccircle cx='24' cy='19' r='3' fill='%23ff3d81'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="head">
+  <a class="brand" href="index.html">Alireza Mashreghi</a>
+  <nav id="nav" aria-label="Main">
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="lab.html">Lab</a>
+    <a href="conferences.html">Conferences</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="blog.html">Blog</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="main">
+<section class="page-head deep">
+  <h1>Projects</h1>
+  <p>Breach models checked against experiments, a river that runs in a circle, floods seen from space, and the pipes and channels I built in industry.</p>
+</section>
+
+<section class="band">
+  <article class="lead-project" id="levee">
+    <div class="levee">
+      <div id="levee-frames">
+        <img src="assets/levee-0.webp" width="692" height="622" alt="Simulated levee at 0 seconds, intact with a small notch in the crest">
+        <img src="assets/levee-40.webp" width="692" height="622" alt="Simulated levee at 40 seconds, a thin stream cutting down the slope">
+        <img src="assets/levee-80.webp" width="692" height="622" alt="Simulated levee at 80 seconds, a clear channel through the levee">
+        <img src="assets/levee-120.webp" width="692" height="622" alt="Simulated levee at 120 seconds, a wide gap with water spreading out">
+      </div>
+      <div class="scrub">
+        <button id="levee-play" class="btn solid" type="button">Play</button>
+        <input id="levee-time" type="range" min="0" max="3" step="1" value="2" aria-label="Time since overtopping">
+        <output id="levee-out" for="levee-time">80 s</output>
+      </div>
+      <p id="levee-text" aria-live="polite">The cut deepens to a channel. Outflow is near its peak.</p>
+    </div>
+    <div class="say">
+      <h2>How a levee fails, step by step</h2>
+      <p>I ran the same laboratory levee breach through a 3D model (<span class="nb">FLOW-3D</span> HYDRO) and a 2D depth-averaged model, then checked both against the measurements.</p>
+      <dl class="pair">
+        <div><dt>3D model</dt><dd>12%</dd></div>
+        <div><dt>2D model</dt><dd>18%</dd></div>
+      </dl>
+      <p class="fine">Average deviation from the measured outflow. For water depth in the channel it was 11% and 16%.</p>
+      <p>3D is worth its cost close to the breach. For a whole floodplain, 2D is still the practical choice.</p>
+      <p class="src">ASCE EWRI Congress 2026, pp. 375–385. With E. Elalfy and M. H. Chaudhry.</p>
+    </div>
+  </article>
+
+  <div class="grid">
+    <article class="dam-project" id="dam-breach">
+      <h2>When is a 2D dam-breach model enough?</h2>
+      <p>Three laboratory dams, from 0.2 to 1.8 m tall, each simulated in 2D and 3D under the same conditions. The 3D model kept the reservoir-level error within about 8% of dam height at every size. The 2D model reached 21%. I also tested the models against a real failure, Gibson Pond Dam in 2015.</p>
+      <figure>
+        <figcaption>Error in reservoir water level (RMSE), as a share of dam height</figcaption>
+        <div id="dam-chart"></div>
+      </figure>
+      <p class="src">First presented at ASCE EWRI Congress 2025, pp. 510–519. With E. Elalfy, E. Goharian and M. H. Chaudhry. <a href="https://doi.org/10.1061/9780784486184.046">Read the paper</a></p>
+    </article>
+
+    <article class="soil-project" id="soil">
+      <video controls muted playsinline preload="none" poster="assets/dam-poster.webp" width="1366" height="542" aria-label="FLOW-3D HYDRO simulation of an earthen dam being overtopped"><source src="assets/dam-breach.mp4" type="video/mp4"></video>
+      <h2>Which soil property controls a breach?</h2>
+      <p>Grain size. In both one-at-a-time tests and a Morris global analysis, it moved peak discharge and timing more than any other property. The global analysis also caught what one-at-a-time tests miss: how well the sand is sorted matters mostly through its interactions with everything else.</p>
+      <p class="src">ASCE EWRI Congress 2026, pp. 251–262. With M. R. Torkomany and M. H. Chaudhry.</p>
+    </article>
+
+    <article class="flume-project" id="flume-lab">
+      <img src="assets/lab-flume.webp" width="1100" height="825" loading="lazy" alt="Alireza Mashreghi working at the rotating annular flume in the USC hydraulics laboratory">
+      <div>
+        <h2>An infinite river in a small room</h2>
+        <p>Straight flumes are too short for suspended sand to reach equilibrium. A ring has no inlet and no outlet. I run fine-sand experiments in this one and model it in <span class="nb">FLOW-3D</span> HYDRO, with and without vegetation. <a href="blog.html#infinite-river">Read the story</a></p>
+        <p class="src">Second place, Three Minute Thesis, ASCE EWRI Congress 2026. Talk at AGU 2026. With E. Viparelli's group.</p>
+      </div>
+    </article>
+  </div>
+
+  <article class="sar-project" id="charleston">
+    <div class="sar-top">
+      <div class="say">
+        <h2>Two hurricanes, two kinds of flood in Charleston</h2>
+        <p>Radar satellites see water at night and through storms. I compare <span class="nb">Sentinel-1</span> scenes from before and after a flood in Google Earth Engine, then check the flooded area against a drainage model of the city.</p>
+        <p>The two storms left opposite patterns. After Irma, 91% of the flooded area was connected to the harbor or the rivers. After Matthew it was 3%, and the rest sat in isolated pools inland.</p>
+        <p class="src">Poster, AGU Annual Meeting 2026. With E. Viparelli and M. H. Chaudhry. Python, Google Earth Engine, ArcGIS Pro, ICPR. <a href="https://github.com/ARMashreghi/SAR-Inundation">Code on GitHub</a></p>
+      </div>
+      <figure><img src="assets/charleston-elevation.webp" width="1300" height="882" loading="lazy" alt="Elevation map of the Charleston Peninsula between the Ashley and Cooper Rivers, with low ground from 0 to 5 meters and the NOAA tide gauge marked"><figcaption>The study area. Darker ground is lower, from 5 m down to sea level.</figcaption></figure>
+    </div>
+    <div class="maps">
+      <figure><img src="assets/flood-matthew.webp" width="980" height="844" loading="lazy" alt="Map of Charleston after Hurricane Matthew with small scattered orange flood pools away from the rivers"><figcaption><b>Hurricane Matthew</b> 10 October 2016. 1.43 km² flooded, 3% of it connected to the coast.</figcaption></figure>
+      <figure><img src="assets/flood-irma.webp" width="980" height="844" loading="lazy" alt="Map of Charleston after Hurricane Irma with large blue flooded areas along both sides of the rivers"><figcaption><b>Hurricane Irma</b> 17 September 2017. 12.08 km² flooded, 91% of it connected to the coast.</figcaption></figure>
+    </div>
+    <ul class="keys"><li class="k-coast">Connected to harbor or rivers</li><li class="k-pool">Isolated interior pools</li><li class="k-water">Permanent water</li></ul>
+    <p class="src">Each flood map is about 11 km wide. Base maps: Esri, TomTom, Garmin, FAO, NOAA, USGS, Airbus, NGA, NASA, CGIAR, NCEAS, NLS, OS, NMA, Geodatastyrelsen, GSA, GSI, ©&nbsp;OpenStreetMap contributors, and the GIS User Community.</p>
+  </article>
+
+  <h2 class="more" id="field">In the field and the lab</h2>
+  <div class="shots">
+    <figure>
+      <div class="side"><img src="assets/field-stake.webp" width="640" height="800" loading="lazy" alt="Alireza Mashreghi working at a field site in the woods near the river"><img src="assets/field-river.webp" width="750" height="938" loading="lazy" alt="The Congaree River with a small motorboat at the bank"></div>
+      <figcaption>Sediment fieldwork on the Congaree River.</figcaption>
+    </figure>
+    <figure>
+      <div class="side"><img src="assets/lab-weigh.webp" width="750" height="938" loading="lazy" alt="Alireza Mashreghi weighing a sample in the laboratory"><img src="assets/lab-bed.webp" width="750" height="938" loading="lazy" alt="Ripples in the sand bed of the annular flume beside a ruler"></div>
+      <figcaption>Laboratory work with the annular flume.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="more">More work</h2>
+  <ul class="rows">
+    <li><b>Water hammer in pipelines</b><span>Pressure waves after a valve closes, simulated in ANSYS Fluent and compared with published experiments.</span><em>In progress</em></li>
+    <li><b>Side inflow into fast channel flow</b><span>Flume tests and <span class="nb">FLOW-3D</span> runs of a pipe entering supercritical flow. The waves reached two to three times the approach depth.</span><em>Best Paper Award, 2021</em></li>
+    <li id="industry"><b>Water infrastructure, designed and built</b><span>Hydraulic design for more than 500 km of urban stormwater networks, and a concrete pipe that carries 25% more flow from the same materials.</span><em>Sazeh Rah Co., 2016–2023</em></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Alireza Mashreghi. <a href="mailto:mashreghi.alireza@gmail.com">mashreghi.alireza@gmail.com</a> <a href="https://www.linkedin.com/in/alirezamashreghi/">LinkedIn</a></p>
+  <p>Breach and flume research supported by CIROH, NOAA award NA22NWS4320003. The views here are my own.</p>
+</footer>
+
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
