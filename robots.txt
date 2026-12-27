@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://armashreghi.github.io/sitemap.xml
