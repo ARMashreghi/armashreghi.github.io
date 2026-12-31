@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects, Alireza Mashreghi</title>
-<meta name="description" content="Dam and levee breach modeling, annular flume experiments, satellite flood mapping and hydraulic design by Alireza Mashreghi.">
+<meta name="description" content="Dam and levee breach modeling, flood mapping from satellite radar, stormwater design and flume experiments by Alireza Mashreghi, H&amp;H engineer.">
 <meta property="og:title" content="Projects, Alireza Mashreghi">
-<meta property="og:description" content="Dam and levee breach modeling, annular flume experiments, satellite flood mapping and hydraulic design by Alireza Mashreghi.">
+<meta property="og:description" content="Dam and levee breach modeling, flood mapping from satellite radar, stormwater design and flume experiments by Alireza Mashreghi, H&amp;H engineer.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://armashreghi.github.io/projects.html">
 <meta name="theme-color" content="#10284a">
@@ -40,7 +40,7 @@
 <main id="main">
 <section class="page-head deep">
   <h1>Projects</h1>
-  <p>Breach models checked against experiments, a river that runs in a circle, floods seen from space, and the pipes and channels I built in industry.</p>
+  <p>Dam and levee breach models checked against experiments, hurricane floods mapped from radar, stormwater networks designed in industry, and a river that runs in a circle.</p>
 </section>
 
 <section class="band">
@@ -86,17 +86,8 @@
     <article class="soil-project" id="soil">
       <video controls muted playsinline preload="none" poster="assets/dam-poster.webp" width="1366" height="542" aria-label="FLOW-3D HYDRO simulation of an earthen dam being overtopped"><source src="assets/dam-breach.mp4" type="video/mp4"></video>
       <h2>Which soil property controls a breach?</h2>
-      <p>Grain size. In both one-at-a-time tests and a Morris global analysis, it moved peak discharge and timing more than any other property. The global analysis also caught what one-at-a-time tests miss: how well the sand is sorted matters mostly through its interactions with everything else.</p>
+      <p>Grain size. In both one-at-a-time tests and a Morris global analysis, it moved peak discharge and timing more than any other property. The global analysis also caught what one-at-a-time tests miss: how well the sand is sorted matters mostly through its interactions with everything else. That shows which field measurements matter most for the breach predictions used in emergency planning.</p>
       <p class="src">ASCE EWRI Congress 2026, pp. 251–262. With M. R. Torkomany and M. H. Chaudhry.</p>
-    </article>
-
-    <article class="flume-project" id="flume-lab">
-      <img src="assets/lab-flume.webp" width="1100" height="825" loading="lazy" alt="Alireza Mashreghi working at the rotating annular flume in the USC hydraulics laboratory">
-      <div>
-        <h2>An infinite river in a small room</h2>
-        <p>Straight flumes are too short for suspended sand to reach equilibrium. A ring has no inlet and no outlet. I run fine-sand experiments in this one and model it in <span class="nb">FLOW-3D</span> HYDRO, with and without vegetation. <a href="blog.html#infinite-river">Read the story</a></p>
-        <p class="src">Second place, Three Minute Thesis, ASCE EWRI Congress 2026. Talk at AGU 2026. With E. Viparelli's group.</p>
-      </div>
     </article>
   </div>
 
@@ -104,7 +95,7 @@
     <div class="sar-top">
       <div class="say">
         <h2>Two hurricanes, two kinds of flood in Charleston</h2>
-        <p>Radar satellites see water at night and through storms. I compare <span class="nb">Sentinel-1</span> scenes from before and after a flood in Google Earth Engine, then check the flooded area against a drainage model of the city.</p>
+        <p>Radar satellites see water at night and through storms. I map flood inundation by comparing <span class="nb">Sentinel-1</span> scenes from before and after a storm in Google Earth Engine, then check the flooded area against a drainage model of the city.</p>
         <p>The two storms left opposite patterns. After Irma, 91% of the flooded area was connected to the harbor or the rivers. After Matthew it was 3%, and the rest sat in isolated pools inland.</p>
         <p class="src">Poster, AGU Annual Meeting 2026. With E. Viparelli and M. H. Chaudhry. Python, Google Earth Engine, ArcGIS Pro, ICPR. <a href="https://github.com/ARMashreghi/SAR-Inundation">Code on GitHub</a></p>
       </div>
@@ -117,6 +108,29 @@
     <ul class="keys"><li class="k-coast">Connected to harbor or rivers</li><li class="k-pool">Isolated interior pools</li><li class="k-water">Permanent water</li></ul>
     <p class="src">Each flood map is about 11 km wide. Base maps: Esri, TomTom, Garmin, FAO, NOAA, USGS, Airbus, NGA, NASA, CGIAR, NCEAS, NLS, OS, NMA, Geodatastyrelsen, GSA, GSI, ©&nbsp;OpenStreetMap contributors, and the GIS User Community.</p>
   </article>
+
+  <div class="grid later">
+    <article class="industry" id="industry">
+      <div>
+        <h2>Stormwater design in industry</h2>
+        <p>I spent seven years at a company that designed, made and installed concrete pipes, irrigation channels and small dam structures. I delivered hydraulic design for its urban stormwater networks, and took a new concrete pipe from concept and testing through production.</p>
+        <p class="src">Sazeh Rah Co., Mashhad, 2016–2023. Head of Research and Development, then Chief Executive Officer.</p>
+      </div>
+      <dl class="pair">
+        <div><dt>Stormwater networks designed</dt><dd>500+ km</dd></div>
+        <div><dt>More flow, same materials</dt><dd>25%</dd></div>
+      </dl>
+    </article>
+
+    <article class="flume-project" id="flume-lab">
+      <img src="assets/lab-flume.webp" width="1100" height="825" loading="lazy" alt="Alireza Mashreghi working at the rotating annular flume in the USC hydraulics laboratory">
+      <div>
+        <h2>An infinite river in a small room</h2>
+        <p>Straight flumes are too short for suspended sand to reach equilibrium. A ring has no inlet and no outlet. I run fine-sand experiments in this one and model it in <span class="nb">FLOW-3D</span> HYDRO, with and without vegetation. <a href="blog.html#infinite-river">Read the story</a></p>
+        <p class="src">Second place, Three Minute Thesis, ASCE EWRI Congress 2026. Talk at AGU 2026. With E. Viparelli's group.</p>
+      </div>
+    </article>
+  </div>
 
   <h2 class="more" id="field">In the field and the lab</h2>
   <div class="shots">
@@ -133,8 +147,7 @@
   <h2 class="more">More work</h2>
   <ul class="rows">
     <li><b>Water hammer in pipelines</b><span>Pressure waves after a valve closes, simulated in ANSYS Fluent and compared with published experiments.</span><em>In progress</em></li>
-    <li><b>Side inflow into fast channel flow</b><span>Flume tests and <span class="nb">FLOW-3D</span> runs of a pipe entering supercritical flow. The waves reached two to three times the approach depth.</span><em>Best Paper Award, 2021</em></li>
-    <li id="industry"><b>Water infrastructure, designed and built</b><span>Hydraulic design for more than 500 km of urban stormwater networks, and a concrete pipe that carries 25% more flow from the same materials.</span><em>Sazeh Rah Co., 2016–2023</em></li>
+    <li><b>Side inflow into fast channel flow</b><span>Flume tests and <span class="nb">FLOW-3D</span> runs of a pipe entering supercritical flow. The waves reached two to three times the approach depth, a risk to drainage channels in flash floods.</span><em>Best Paper Award, 2021</em></li>
   </ul>
 </section>
 </main>
